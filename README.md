@@ -67,6 +67,45 @@ APP_PASSWORD=your_app_password
 SLACK_WEBHOOK_URL=your_slack_webhook_url
 ```
 
+### 📬 Alternative: Use AgentMail instead of Gmail
+
+If you'd prefer a simpler setup without OAuth or Google Cloud Console, you can use [AgentMail](https://agentmail.to) as a drop-in alternative. Each AI agent gets its own email inbox with just an API key.
+
+```bash
+pip install agentmail
+```
+
+Add these to your `.env` instead of the Gmail credentials:
+
+```
+AGENTMAIL_API_KEY=your_agentmail_api_key
+AGENTMAIL_INBOX_ID=your_inbox_id
+```
+
+Then swap the tools in `crew.py`:
+
+```python
+# Instead of Gmail tools:
+from gmail_crew_ai.tools.agentmail_tools import (
+    AgentMailGetMessagesTool,
+    AgentMailSendTool,
+    AgentMailReplyTool,
+)
+
+# Use in your agents:
+# tools=[AgentMailGetMessagesTool()]   — reads emails
+# tools=[AgentMailSendTool()]          — sends emails / saves drafts
+# tools=[AgentMailReplyTool()]         — replies to threads
+```
+
+**Why AgentMail?**
+- 🔑 **No OAuth** — just an API key, no Google Cloud Console needed
+- 📮 **Per-agent inboxes** — each agent gets its own email address
+- ⚡ **Faster setup** — get started in under a minute
+- 🤖 **Built for AI agents** — designed specifically for agentic workflows
+
+See [`src/gmail_crew_ai/tools/agentmail_tools.py`](src/gmail_crew_ai/tools/agentmail_tools.py) for the full tool implementations.
+
 <details>
 <summary><b>🔑 How to create a Gmail App Password</b></summary>
 
@@ -181,6 +220,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📚 References
 
 - [CrewAI](https://github.com/crewAIInc/crewAI/)
+- [AgentMail](https://agentmail.to) — email API built for AI agents
 - [IMAP Protocol for Gmail](https://support.google.com/mail/answer/7126229)
 - [Slack API](https://api.slack.com/messaging/webhooks)
 - [Ollama](https://ollama.com/library)

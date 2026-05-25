@@ -9,6 +9,9 @@ dependencies = [
     "crewai[tools]>=0.102.0,<1.0.0",
 ]
 
+[project.optional-dependencies]
+agentmail = ["agentmail"]
+
 [project.scripts]
 gmail_crew_ai = "gmail_crew_ai.main:run"
 run_crew = "gmail_crew_ai.main:run"
